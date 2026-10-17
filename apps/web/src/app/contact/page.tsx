@@ -14,7 +14,7 @@ import { sanityFetch } from "@/lib/sanity/fetch";
 import { SITE_SETTINGS_QUERY } from "@/lib/sanity/queries";
 
 export const metadata: Metadata = {
-  title: "İletişim | ArkunSoft",
+  title: "İletişim",
   description:
     "ArkunSoft ile iletişime geçin. Yapay zeka, web, mobil ve altyapı projeleriniz için doğrudan mühendislik desteği alın.",
   alternates: {

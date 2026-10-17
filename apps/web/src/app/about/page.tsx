@@ -24,7 +24,7 @@ import { InView } from "@/components/ui/in-view";
 import { SectionIndicator } from "@/components/ui/SectionIndicator";
 
 export const metadata: Metadata = {
-  title: "Hakkımızda | ArkunSoft",
+  title: "Hakkımızda",
   description:
     "ArkunSoft; akıllı AI sistemleri, kesintisiz otomasyon süreçleri, yüksek performanslı backend altyapıları ve mobil çözümlerle modern dijital ürünler inşa eder.",
   alternates: {

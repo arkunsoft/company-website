@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { InView } from "@/components/ui/in-view";
 
 export const metadata: Metadata = {
-  title: "Kullanım Koşulları | ArkunSoft",
+  title: "Kullanım Koşulları",
   description:
     "ArkunSoft web sitesi kullanım şartları, fikri mülkiyet hakları ve hizmet kullanım kuralları.",
   alternates: {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { InView } from "@/components/ui/in-view";
 
 export const metadata: Metadata = {
-  title: "Gizlilik Politikası | ArkunSoft",
+  title: "Gizlilik Politikası",
   description:
     "ArkunSoft gizlilik politikası, kişisel verilerinizin nasıl toplandığı, kullanıldığı ve korunduğu hakkında detaylı bilgi içerir.",
   alternates: {
@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-slate-50 overflow-x-hidden">
-      {/* Hero Section */}
       <section className="relative pt-32 pb-16 bg-linear-to-b from-[#1E56A0] via-[#16417C] to-[#0D2B52] border-b border-white/15 select-none">
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
           <InView delay={100} className="space-y-4">
@@ -32,7 +31,6 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      {/* İçerik */}
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl bg-white p-8 sm:p-12 rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-8 text-slate-700 text-sm leading-relaxed">
           <div className="space-y-3">
@@ -56,7 +54,7 @@ export default function PrivacyPage() {
               aşağıdaki kişisel verileri toplayabiliriz:
             </p>
             <ul className="list-disc list-inside space-y-1.5 pl-2 text-slate-600">
-              <li>Ad, soyad ve unvan bilgileri</li>
+              <li>Ad, soyad ve ünvan bilgileri</li>
               <li>E-posta adresi ve telefon numarası</li>
               <li>Şirket adı ve hizmet talebi detayları</li>
               <li>
