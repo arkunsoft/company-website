@@ -1,14 +1,8 @@
 // apps/web/src/app/contact/page.tsx
-import {
-  Clock,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Sparkles,
-} from "lucide-react";
+import { Clock, MapPin, MessageSquare, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
-import { DynamicContactForm } from "@/components/common/DynamicComponents";
+import { EmailContactCard } from "@/components/contact/EmailContactCard";
+import { PhoneContactCard } from "@/components/contact/PhoneContactCard";
 import { InView } from "@/components/ui/in-view";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import { SITE_SETTINGS_QUERY } from "@/lib/sanity/queries";
@@ -29,9 +23,17 @@ export const metadata: Metadata = {
   },
 };
 
+type PhoneItem = {
+  _key?: string;
+  label: string;
+  role?: string;
+  number: string;
+};
+
 type SiteSettings = {
   contactEmail?: string;
   phone?: string;
+  phones?: PhoneItem[];
   address?: string;
 };
 
@@ -41,39 +43,21 @@ export default async function ContactPage() {
   });
 
   const email = siteSettings?.contactEmail ?? "info@arkunsoft.com";
-  const phone = siteSettings?.phone ?? "+90 (850) 000 00 00";
-  const address = siteSettings?.address ?? "Ankara / Türkiye";
-
-  const contactDetails = [
-    {
-      icon: Mail,
-      title: "E-Posta",
-      value: email,
-      href: `mailto:${email}`,
-      desc: "Genel sorularınız ve proje talepleriniz için.",
-    },
-    {
-      icon: Phone,
-      title: "Telefon",
-      value: phone,
-      href: `tel:${phone.replace(/\s+/g, "")}`,
-      desc: "Hafta içi mesai saatlerinde doğrudan arayın.",
-    },
-    {
-      icon: MapPin,
-      title: "Lokasyon",
-      value: address,
-      href: undefined,
-      desc: "Merkez operasyon ve geliştirme ofisi.",
-    },
-    {
-      icon: Clock,
-      title: "Çalışma Saatleri",
-      value: "Pzt - Cum: 09:00 - 18:00",
-      href: undefined,
-      desc: "Hafta sonu acil destek kanallarımız aktiftir.",
-    },
-  ];
+  const address = siteSettings?.address ?? "İstanbul / Türkiye";
+  const phoneList =
+    siteSettings?.phones && siteSettings.phones.length > 0
+      ? siteSettings.phones.map((p, index) => ({
+          key: p._key,
+          label: p.label?.trim() || `Hat ${index + 1}`,
+          number: p.number,
+        }))
+      : [
+          {
+            key: "fallback-phone",
+            label: "Genel",
+            number: siteSettings?.phone ?? "+90 (850) 000 00 00",
+          },
+        ];
 
   return (
     <main className="min-h-screen bg-slate-50 overflow-x-hidden">
@@ -99,77 +83,85 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <InView delay={150} className="lg:col-span-5 space-y-6">
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#38A3E5]">
-                  <Sparkles className="w-4 h-4" />
-                  İLETİŞİM KANALLARI
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3866] tracking-tight">
-                  Doğrudan Bağlantı Kurun
-                </h2>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Sorularınız, iş ortaklıkları veya teknik destek talepleriniz
-                  için bize dilediğiniz kanaldan ulaşabilirsiniz.
-                </p>
-              </div>
+      <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-slate-50/90 overflow-hidden">
+        {/* Modern Layered Background: Ambient Glows + Subtle Dot Grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#0F3866_0.75px,transparent_0.75px)] bg-size-[20px_20px] opacity-[0.045]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-80 w-180 rounded-full bg-[#38A3E5]/12 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-130 rounded-full bg-[#00F2FE]/10 blur-3xl"
+        />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-                {contactDetails.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="p-5 bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:border-[#38A3E5]/50 transition-all duration-300 flex items-start gap-4"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-[#0F3866]/5 border border-[#0F3866]/10 flex items-center justify-center text-[#0F3866] shrink-0">
-                        <Icon className="w-5 h-5 text-[#38A3E5]" />
-                      </div>
-                      <div className="space-y-0.5">
-                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                          {item.title}
-                        </h3>
-                        {item.href ? (
-                          <a
-                            href={item.href}
-                            className="text-sm font-bold text-[#0F3866] hover:text-[#38A3E5] transition-colors block"
-                          >
-                            {item.value}
-                          </a>
-                        ) : (
-                          <p className="text-sm font-bold text-[#0F3866]">
-                            {item.value}
-                          </p>
-                        )}
-                        <p className="text-xs text-slate-500 leading-relaxed pt-0.5">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </InView>
+        <div className="relative z-10 mx-auto max-w-4xl space-y-10">
+          <InView delay={150} className="space-y-8">
+            <div className="space-y-2.5 text-center max-w-2xl mx-auto">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#38A3E5]">
+                <Sparkles className="w-4 h-4" />
+                İLETİŞİM KANALLARI
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F3866] tracking-tight">
+                Doğrudan Bağlantı Kurun
+              </h2>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Sorularınız, iş ortaklıkları veya teknik destek talepleriniz
+                için bize dilediğiniz kanaldan ulaşabilirsiniz.
+              </p>
+            </div>
 
-            <InView delay={200} className="lg:col-span-7">
-              <div className="p-8 sm:p-10 bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/60 space-y-6">
-                <div className="space-y-1">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F3866] tracking-tight">
-                    Mesaj Gönderin
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500">
-                    Formu doldurun, mühendislik ekibimiz en kısa sürede dönüş
-                    sağlasın.
-                  </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+              {/* Left Column: Email, Location, Working Hours */}
+              <div className="space-y-5">
+                <EmailContactCard email={email} />
+
+                {/* Lokasyon */}
+                <div className="p-6 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 shadow-xs hover:border-[#38A3E5]/50 hover:shadow-md hover:shadow-slate-200/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#0F3866]/5 border border-[#0F3866]/10 flex items-center justify-center text-[#0F3866] shrink-0">
+                    <MapPin className="w-5 h-5 text-[#38A3E5]" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                      Lokasyon
+                    </h3>
+                    <p className="text-sm sm:text-base font-bold text-[#0F3866]">
+                      {address}
+                    </p>
+                    <p className="text-xs text-slate-500 leading-relaxed pt-0.5">
+                      Merkez operasyon ve geliştirme ofisi.
+                    </p>
+                  </div>
                 </div>
 
-                <DynamicContactForm />
+                {/* Çalışma Saatleri */}
+                <div className="p-6 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 shadow-xs hover:border-[#38A3E5]/50 hover:shadow-md hover:shadow-slate-200/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#0F3866]/5 border border-[#0F3866]/10 flex items-center justify-center text-[#0F3866] shrink-0">
+                    <Clock className="w-5 h-5 text-[#38A3E5]" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                      Çalışma Saatleri
+                    </h3>
+                    <p className="text-sm sm:text-base font-bold text-[#0F3866]">
+                      Pzt - Cum: 09:00 - 18:00
+                    </p>
+                    <p className="text-xs text-slate-500 leading-relaxed pt-0.5">
+                      Hafta sonu acil destek kanallarımız aktiftir.
+                    </p>
+                  </div>
+                </div>
               </div>
-            </InView>
-          </div>
+
+              {/* Right Column: Phone Card */}
+              <div className="space-y-5">
+                <PhoneContactCard phones={phoneList} />
+              </div>
+            </div>
+          </InView>
         </div>
       </section>
     </main>

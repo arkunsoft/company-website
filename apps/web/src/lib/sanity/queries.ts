@@ -55,6 +55,11 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings"][0] {
     contactEmail,
     phone,
+    phones[] {
+      _key,
+      label,
+      number
+    },
     address,
     socialLinks
   }

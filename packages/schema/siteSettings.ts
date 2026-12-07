@@ -1,5 +1,4 @@
 // packages/schema/siteSettings.ts
-// Singleton document holding global, rarely-changing site content
 import { defineField, defineType } from "sanity";
 
 export const siteSettings = defineType({
@@ -15,8 +14,43 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "phone",
-      title: "Phone Number",
+      title: "Primary Phone Number (Legacy)",
       type: "string",
+    }),
+    defineField({
+      name: "phones",
+      title: "Contact Phones",
+      type: "array",
+      of: [
+        defineField({
+          name: "phoneEntry",
+          title: "Phone Entry",
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Name / Label",
+              description: "e.g. Ali, Mehmet, Veli",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "number",
+              title: "Phone Number",
+              description:
+                "Display format, e.g. 0533 333 33 33 or 0250 222 22 22",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "label",
+              subtitle: "number",
+            },
+          },
+        }),
+      ],
     }),
     defineField({
       name: "address",
